@@ -1,8 +1,8 @@
 # Chatbot Backend with RAG
 
-A Python-based backend for an intelligent chatbot system that uses **Retrieval-Augmented Generation (RAG)** to answer questions based on PDF documents. The system leverages local language models via Ollama and vector embeddings for semantic search.
+A Python-based backend for an intelligent chatbot system that uses **Retrieval-Augmented Generation (RAG)** to answer questions based on PDF documents. The system leverages local language models via Ollama for fully offline, privacy-preserving conversations.
 
-## 📋 Overview
+## Overview
 
 This project implements a chatbot backend that:
 - Processes PDF documents and extracts text using both structured parsing and OCR
@@ -11,7 +11,7 @@ This project implements a chatbot backend that:
 - Provides a REST API with streaming responses
 - Maintains conversation history
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```
 chatbot-backend/
@@ -26,7 +26,7 @@ chatbot-backend/
 └── chat_history.json     # Chat conversation history
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -70,7 +70,7 @@ brew install tesseract poppler
 - Install [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki)
 - Install [Poppler](https://github.com/oschwartz10612/poppler-windows/releases/)
 
-## 📦 Dependencies
+## Dependencies
 
 | Package | Version | Purpose |
 |---------|---------|---------|
@@ -90,7 +90,7 @@ brew install tesseract poppler
 
 See `requirements.txt` for exact versions.
 
-## 🔧 Configuration
+## Configuration
 
 ### Environment Variables
 
@@ -117,7 +117,7 @@ This will:
 - Save FAISS index to `data/pdf.index`
 - Save metadata to `data/pdf_metadata.pkl`
 
-## 📝 API Endpoints
+## API Endpoints
 
 ### Health Check
 ```http
@@ -160,7 +160,7 @@ DELETE /history
 ```
 Clears all chat history.
 
-## 🏃 Running the Application
+## Running the Application
 
 ### 1. Start Ollama
 ```bash
@@ -181,7 +181,7 @@ python app.py
 
 The server will run on `http://localhost:5000`
 
-## 📚 How It Works
+## How It Works
 
 1. **PDF Processing:** PDFs are processed using PyMuPDF for structured text or Tesseract OCR for scanned documents
 2. **Text Normalization:** Text is normalized to handle special characters and encodings
@@ -191,18 +191,18 @@ The server will run on `http://localhost:5000`
 6. **RAG:** When a user asks a question, relevant PDF chunks are retrieved and used as context for the LLM
 7. **Streaming:** Responses are streamed back to the client in real-time
 
-## 🎯 Key Features
+## Key Features
 
-- ✅ Local LLM execution with Ollama
-- ✅ RAG-based question answering
-- ✅ Dual text extraction (structured + OCR)
-- ✅ Multi-language support (French + English)
-- ✅ Streaming API responses
-- ✅ Session-based conversation management
-- ✅ Chat history persistence
-- ✅ CORS-enabled for frontend integration
+- Local LLM execution with Ollama
+- RAG-based question answering
+- Dual text extraction (structured + OCR)
+- Multi-language support (French + English)
+- Streaming API responses
+- Session-based conversation management
+- Chat history persistence
+- CORS-enabled for frontend integration
 
-## 🔍 Example Usage
+## Example Usage
 
 ```python
 import requests
@@ -230,14 +230,14 @@ history = requests.get(f"{BASE_URL}/history").json()
 print(json.dumps(history, indent=2))
 ```
 
-## 📁 Generated Files
+## Generated Files
 
 After running the application:
 - `data/pdf.index` - FAISS vector index
 - `data/pdf_metadata.pkl` - Document metadata
 - `chat_history.json` - Conversation history (one JSON object per line)
 
-## ⚙️ Technical Details
+## Technical Details
 
 - **Vector Store:** FAISS (Facebook AI Similarity Search)
 - **Embeddings:** Sentence-Transformers (multi-qa-mpnet-base-dot-v1)
@@ -246,7 +246,7 @@ After running the application:
 - **Framework:** Flask with CORS support
 - **Streaming:** Server-Sent Events (SSE)
 
-## 📄 License
+## License
 
 This project is provided as-is for personal and educational use.
 
